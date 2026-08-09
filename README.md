@@ -36,7 +36,7 @@ basic-informational-site/
 
 ```bash
 # clone the repo
-git clone https://github.com/BarreraClaudia/basic-informational-sie.git
+git clone https://github.com/BarreraClaudia/basic-informational-site.git
 cd basic-informational-site
 
 # run the server
