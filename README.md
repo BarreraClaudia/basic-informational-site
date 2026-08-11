@@ -1,74 +1,28 @@
-# Neon Alley — Basic Informational Site
+# Neon Alley — Basic Informational Site (Express version)
 
-A small static site served by a hand-rolled Node.js HTTP server. No frameworks, no bundler, just `node:http` and `fs/promises` routing four pages and a stylesheet.
+This is the `express` branch of the Neon Alley project — a rebuild
+of the original hand-rolled `node:http` server using
+[Express](https://expressjs.com/). It's kept as a **separate, unmerged
+branch on purpose**, so the two approaches can be compared side by side:
+[`main`](../../tree/main) for the vanilla Node implementation, this branch
+for the Express one.
 
-The site itself is a fictional retro roller rink and arcade, **Neon Alley**,
-built out with a bold 80s inspired color palette and matching type.
+## Why this branch exists
 
-## Features
+The `main` branch solves routing, static file serving, MIME types, and
+404/405 handling entirely by hand using `node:http` and `fs/promises`. This
+branch solves the same problem using Express, to see how much boilerplate a
+framework removes — and to understand what Express is actually doing
+underneath its convenience methods, having already built the manual version
+first.
 
-- Custom Node.js server — no Express
-- Routes for home, about, contact, and a themed 404 page
-- Static asset serving (CSS) with correct `Content-Type` per file extension
-- Proper HTTP status codes: `200` for known routes, `404` for unmatched
-  routes, `405` for non-GET requests, `500` for genuine server errors
-- Fully responsive layout, visible keyboard focus states, and
-  `prefers-reduced-motion` support
+## What's different from `main`
 
-## Project structure
-
-```
-basic-informational-site/
-├── public/
-│   ├── index.html        # Home
-│   ├── about.html        # About
-│   ├── contact-me.html   # Contact
-│   ├── 404.html          # Not found
-│   └── style.css         # Shared stylesheet
-├── index.js              # Server entry point
-├── package.json
-└── README.md
-```
-
-## Getting started
-
-**Requirements:** [Node.js](https://nodejs.org/)
-
-```bash
-# clone the repo
-git clone https://github.com/BarreraClaudia/basic-informational-site.git
-cd basic-informational-site
-
-# run the server
-npm run dev
-```
-
-The server starts on **http://localhost:3000**.
-
-## Routes
-
-| URL           | Serves                   |
-| ------------- | ------------------------ |
-| `/`           | `public/index.html`      |
-| `/about`      | `public/about.html`      |
-| `/contact-me` | `public/contact-me.html` |
-| `/style.css`  | `public/style.css`       |
-| anything else | `public/404.html`        |
-
-Non-`GET` requests to any route return `405 Method Not Allowed`.
-
-## Color palette
-
-| Name           | Hex       |
-| -------------- | --------- |
-| Ink Black      | `#011627` |
-| Strawberry Red | `#F71735` |
-| Turquoise      | `#41EAD4` |
-| Porcelain      | `#FDFFFC` |
-| Amber Glow     | `#FF9F1C` |
-
-## Fonts
-
-[Bungee](https://fonts.google.com/specimen/Bungee) (display),
-[Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (body),
-[Space Mono](https://fonts.google.com/specimen/Space+Mono) (labels), via Google Fonts
+|                      | `main` (vanilla `node:http`)                               | `express` (this branch)                                                     |
+| -------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Dependencies         | None (built-in modules only)                               | `express`                                                                   |
+| Static file serving  | Manual `fs.readFile` + a hand-built MIME-type lookup table | `express.static(publicDir)` — one line                                      |
+| Routing              | Object lookup (`pageRoutes[req.url]`) inside one handler   | Individual `app.get()` route handlers                                       |
+| 404 handling         | `error.code === 'ENOENT'` check inside a `try/catch`       | Catch-all `app.use()` middleware placed last                                |
+| Wrong HTTP method    | Manual `if (req.method !== 'GET')` check                   | Handled implicitly — Express only matches the methods you define routes for |
+| Lines of server code | ~60                                                        | ~30                                                                         |
