@@ -1,27 +1,16 @@
 import express from 'express';
 import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 3000;
-
 const app = express();
 
-// express.static() automatically serves index.html for a request to /
-app.use(express.static(path.join(__dirname, 'public')));
+const PUBLIC_DIR = path.join(import.meta.dirname, 'public');
 
-app.get('/about', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'about.html'));
-});
-
-app.get('/contact-me', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'contact-me.html'));
-});
+// express.static() automatically serves index.html for a request to '/'. The extension option serves the other html files, so no need for routes. (express.static obviously serves the stylesheet as well)
+app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 
 app.use((req, res) => {
-  res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+  res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
 });
 
 app.listen(PORT, (error) => {
