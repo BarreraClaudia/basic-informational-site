@@ -18,11 +18,11 @@ first.
 
 ## What's different from `main`
 
-|                      | `main` (vanilla `node:http`)                               | `express` (this branch)                                                     |
-| -------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Dependencies         | None (built-in modules only)                               | `express`                                                                   |
-| Static file serving  | Manual `fs.readFile` + a hand-built MIME-type lookup table | `express.static(publicDir)` — one line                                      |
-| Routing              | Object lookup (`pageRoutes[req.url]`) inside one handler   | Individual `app.get()` route handlers                                       |
-| 404 handling         | `error.code === 'ENOENT'` check inside a `try/catch`       | Catch-all `app.use()` middleware placed last                                |
-| Wrong HTTP method    | Manual `if (req.method !== 'GET')` check                   | Handled implicitly — Express only matches the methods you define routes for |
-| Lines of server code | ~60                                                        | ~20                                                                         |
+|                      | `main` (vanilla `node:http`)                               | `express` (this branch)                                                       |
+| -------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Dependencies         | None (built-in modules only)                               | `express`                                                                     |
+| Static file serving  | Manual `fs.readFile` + a hand-built MIME-type lookup table | `express.static(PUBLIC_DIR)` — one line                                       |
+| Routing              | Object lookup (`pageRoutes[req.url]`) inside one handler   | no need for routes with option `{ extensions: ['html'] }` in express.static() |
+| 404 handling         | `error.code === 'ENOENT'` check inside a `try/catch`       | Catch-all `app.use()` middleware placed last                                  |
+| Wrong HTTP method    | Manual `if (req.method !== 'GET')` check                   | Handled implicitly — Express only matches the methods you define routes for   |
+| Lines of server code | ~60                                                        | ~20                                                                           |
