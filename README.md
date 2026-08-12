@@ -25,4 +25,4 @@ first.
 | Routing              | Object lookup (`pageRoutes[req.url]`) inside one handler   | Individual `app.get()` route handlers                                       |
 | 404 handling         | `error.code === 'ENOENT'` check inside a `try/catch`       | Catch-all `app.use()` middleware placed last                                |
 | Wrong HTTP method    | Manual `if (req.method !== 'GET')` check                   | Handled implicitly — Express only matches the methods you define routes for |
-| Lines of server code | ~60                                                        | ~30                                                                         |
+| Lines of server code | ~60                                                        | ~20                                                                         |
